@@ -1,0 +1,21 @@
+name: Test
+on:
+  push:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: windows-latest
+    steps:
+      - shell: pwsh
+        run: |
+          Invoke-RestMethod get.scoop.sh -OutFile install.ps1
+          ./install.ps1 -RunAsAdmin
+          $env:PATH = "$env:USERPROFILE\scoop\shims;$env:PATH"
+          scoop bucket add hayone1 https://github.com/hayone1/scoop-bucket
+          scoop install hayone1/gitopsify
+          gitopsify version
+          if ($LASTEXITCODE) { exit 1 }

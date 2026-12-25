@@ -1,0 +1,22 @@
+{
+    "version": "0.2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/hayone1/gitopsify/releases/download/v0.2.0/gitopsify_0.2.0_windows_amd64.zip",
+            "bin": [
+                "gitopsify.exe"
+            ],
+            "hash": "666347ad6fa4e0e3fab5ba35f329df2b2adeb24f2523d6293cc62f62b4dd05e4"
+        },
+        "arm64": {
+            "url": "https://github.com/hayone1/gitopsify/releases/download/v0.2.0/gitopsify_0.2.0_windows_arm64.zip",
+            "bin": [
+                "gitopsify.exe"
+            ],
+            "hash": "267d32c21179e95c26001c7d5baebf8c88d66c10bfec94b79678691561132099"
+        }
+    },
+    "homepage": "https://github.com/hayone1/gitopsify",
+    "license": "Apache-2.0",
+    "description": "Generate GitOps repositories and Terraform from running clusters and tools"
+}
